@@ -21,5 +21,6 @@ foreach ($results as $result){
     echo "<li>" . "Mail: " . $result['mail'] . "</li>";
     echo "<li>" . "Adresse: " . $result['adresse'] . "</li>";
     echo "<li>" . "Age: " . $result['age'] . "</li>";
+    echo "<input type=button id= Client" . $result['id'] . " value='Commande' >";
     echo '</ul>';
 }

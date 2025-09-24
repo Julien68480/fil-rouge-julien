@@ -18,3 +18,11 @@ document.getElementById("connexion").addEventListener("submit", function(event) 
         // div.innerHTML = html
     }
 });
+
+
+for (let i = 0; i < commande.length; i++){
+    document.createElement(Client[i])
+if (Client1=== commande[i].client){
+
+}
+}
