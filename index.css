@@ -1,0 +1,43 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+}
+
+.body{
+    background-color: beige;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+main{
+    flex: 1;
+    margin: 0%;
+    padding: 0%;
+    width: 100%;
+    margin-top: 50px;
+    min-height: 100vh;
+}
+
+.header{
+    background-color: #008FD3;
+    margin: 0;
+    padding: 0%;
+    width: 100%;
+    display: flex;
+}
+
+.footer{
+    background-color:  #3f3e3e;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    padding: 0;
+    bottom: 0%;
+}
+
+.donneeClient{
+    color: #3f3e3e;
+}

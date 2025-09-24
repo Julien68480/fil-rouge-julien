@@ -1,0 +1,114 @@
+.copyright{
+    margin-right: 1%;
+    color: beige;
+    padding: 0.5%;
+}
+
+.listeCommande{
+    background-color:rgb(153, 151, 151);
+    padding: 5px;
+    margin: 7px;
+    border: solid  #232323;
+    list-style-type:none;
+    font-size: 1.2em;
+    color:  #232323;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.logo{
+    width: 150px;
+}
+
+.infoClient{
+    background-color: rgb(231, 220, 63);
+    padding: 5px;
+    margin: 7px;
+    width: 13%;
+    border: solid  #232323;
+    list-style-type:none;
+    font-size: 1.2em;
+    color:  #232323;
+    text-align: center;
+    padding: 10px;
+    align-content: center;
+    line-height: 1.3;
+}
+
+.client{
+    align-items: stretch;
+}
+
+.listeCommandeToute{
+    display: flex;   /*permet de mettre les commandes l'une à côté de l'autre */
+}
+
+.listeClient{
+    text-decoration: none;
+    color: #232323;
+}
+
+.btn{
+    background-color:aquamarine;
+    margin-left: 5%;
+    text-decoration: none;
+    border: solid rgb(100, 99, 99);
+    border-radius: 10px;
+    padding: 0.6%;
+    color: #232323;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.titre{
+    color: white;
+    font-size: 2.5em;
+    margin: 0;
+    margin-top: 1%;
+}
+
+.connexion{
+    text-align: center;
+    margin: 1%;
+}
+
+.connexionh1{
+    text-align: center;
+    margin-top: 10%;
+    font-size: 4em;
+}
+
+.connexionsubmit{
+    text-align: center;
+}
+
+.identifiant{
+    padding-top: 0.3%;
+    padding-bottom: 0.3%;
+    text-align: center;
+    font-size: 1.2em;
+    border-radius: 10px;
+}
+
+.boutonConnexion{
+    background-color: #868686;
+    padding: 0.4%;
+    border-radius: 15px;
+    color: aliceblue;
+}
+
+.infoSite{
+    text-align: center;
+    margin-top: 5%;
+}
+
+.clientCommande{
+    display: flex;
+}
+
+.erreurCo{
+    color: red;
+    font-size: 1.3em;
+}
