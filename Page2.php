@@ -14,7 +14,6 @@
         <h1 class= "donneeClient">Client et commande client:</h1>
         <div class="clientCommande">
             <ul class="infoClient">
-                <a href="index.php" class="listeClient">
                     <li>fred</li>
                     <li>fred@gmail.fr</li>
                     <li>5 rue du jardin</li>

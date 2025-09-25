@@ -15,6 +15,7 @@ $results = json_decode($data, true);
 
 
 foreach ($results as $result) {
+    echo "<div class=clientCommande>";
     echo "<ul class='infoClient'>";
     echo "<li>" . "Nom: " . $result['nom'] . "</li>";
     echo "<li>" . "Pseudo: " . $result['pseudo'] . "</li>";
@@ -23,5 +24,7 @@ foreach ($results as $result) {
     echo "<li>" . "Age: " . $result['age'] . "</li>";
     echo "<input type=button id=" . $result['id'] . " value='Commande' class='btn-commande'>";
     echo "</ul>";
-    echo '<div class="listeClient' . $result['id'] . '"></div>';
+    echo "<div class=listeCommandeToute>";
+    echo "<div class='listeClient' id='listeClient-" . $result['id'] . "'></div>";
+    echo "</div></div>";
 }
