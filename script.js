@@ -21,7 +21,7 @@ document.getElementById("connexion").addEventListener("submit", function(event) 
 
 
 for (let i = 0; i < commande.length; i++){
-    document.createElement(Client[i])
+    document.createElement(Clien
 if (Client1=== commande[i].client){
 
 }
