@@ -6,6 +6,7 @@
     <title>Enterprise Resource Planning</title>
     <link href="index.css" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
+    <script type="module" src="apicommande.js" defer></script>
 </head>
 
 <body class="body">

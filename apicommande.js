@@ -24,37 +24,23 @@ for (let i = 0; i < commande.length; i++) {
   listeCommande.appendChild(payement);
   listeCommande.appendChild(enseigne);
 }
-console.log(commande[0].client);
+let clients;
+document.querySelectorAll(".btn-commande").forEach(function (button) {
+  //forEach permet de parcouris toute les classes btn via la class
+  button.addEventListener("click", function () {
+    // éxécution au click
+    let id = this.id;
+    // this permet de pointé vers l'objet de l'évenement click donc btn
 
-// for (let i = 0; i < commande.length; i++) {
-// if (commande[i].client === 1){
-//       const com = commande[i];
-//   const client = document.createElement("li");
-//   client.innerText = com.client;
-//   const datecommande = document.createElement("li");
-//   datecommande.innerText = com.date;
-//   const dateDeLivraison = document.createElement("li");
-//   dateDeLivraison.innerText = com.dateDeLivraison;
-//   const payement = document.createElement("li");
-//   payement.innerText = com.payement;
-//   const enseigne = document.createElement("img");
-//   enseigne.src = com.enseigne;
-
-//     const main = document.querySelector("main");
-
-//   main.appendChild(listeCommande);
-//   listeCommande.appendChild(client);
-//   listeCommande.appendChild(datecommande);
-//   listeCommande.appendChild(dateDeLivraison);
-//   listeCommande.appendChild(payement);
-//   listeCommande.appendChild(enseigne);
-
-// }
-// }
-
-//     if (commande.client === 1) {
-//         // alors j'affiche les commandes du client 1
-//     } else {
-//         // sinon je n'affiche rien
-//     }
-// });
+    for (let i = 0; i < commande.length; i++) {
+      const com = commande[i];
+      if (com.client == id){
+        console.log(com.client)
+        console.log(com.id)
+      }
+      else{
+        console.log("zéro")
+      }
+    }
+  });
+});
