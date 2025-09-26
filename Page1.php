@@ -13,7 +13,7 @@
     <?php require_once(__DIR__ . '/header.php'); ?>
     <main class="main">
         <h1 class="donneeClient">
-            Base de donnée client:
+            Base de donnée client et commande:
         </h1>
         <div class="client">
             <?php require_once(__DIR__ . '/apiclients.php'); ?>
