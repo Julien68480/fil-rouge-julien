@@ -25,6 +25,6 @@ foreach ($results as $result) {
     echo "<input type=button id=" . $result['id'] . " value='Commande' class='btn-commande'>";
     echo "</ul>";
     echo "<div class=listeCommandeToute>";
-    echo "<div class='listeClient' id='listeClient-" . $result['id'] . "'></div>";
+    echo "<div class='listecommande' id='listecommande-" . $result['id'] . "'></div>";
     echo "</div></div>";
 }
