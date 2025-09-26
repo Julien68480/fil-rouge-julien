@@ -4,22 +4,22 @@
 <head>
     <meta charset="utf-8">
     <title>Enterprise Resource Planning</title>
-    <link href="index.css" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
-    <script type="module" src="apicommande.js" defer></script>
+    <link href="CSS/index.css" rel="stylesheet">
+    <link href="CSS/style.css" rel="stylesheet">
+    <script type="module" src="Api/apicommande.js" defer></script>
 </head>
 
 <body class="body">
-    <?php require_once(__DIR__ . '/header.php'); ?>
+    <?php require_once(__DIR__ . '/footerHeader/header.php'); ?>
     <main class="main">
         <h1 class="donneeClient">
             Base de donnée client et commande:
         </h1>
         <div class="client">
-            <?php require_once(__DIR__ . '/apiclients.php'); ?>
+            <?php require_once(__DIR__ . '/Api/apiclients.php'); ?>
         </div>
     </main>
-    <?php require_once(__DIR__ . '/footer.php'); ?>
+    <?php require_once(__DIR__ . '/footerHeader/footer.php'); ?>
 </body>
 
 </html>
