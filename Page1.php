@@ -1,3 +1,11 @@
+<?php
+session_start();
+if (!isset($_SESSION['nomIdentifiant'])) {
+    header("Location: identification.php");
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
