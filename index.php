@@ -12,11 +12,10 @@
 <body class="body">
     <?php require_once(__DIR__ . '/footerHeader/header.php'); ?>
     <main class="main">
-        <form id="connexion" class="connexion">
+        <form id="connexion" class="connexion" method="POST" action="identification.php">
             <h1 class="connexionh1"> Veuillez vous identifier</h1>
-            <input type="password" class="identifiant" id="identifiant">
+            <input type="password" class="identifiant" id="identifiant" name="identifiant">
             <input type="submit" class="boutonConnexion" id="boutonConnexion" value="Identification">
-            <div></div>
             <p class="infoSite">Base de donnée client et commande</p>
         </form>
     </main>

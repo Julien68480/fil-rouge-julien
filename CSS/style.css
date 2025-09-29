@@ -35,6 +35,7 @@
     padding: 10px;
     align-content: center;
     line-height: 1.3;
+    border-radius: 10px;
 }
 
 .client{
@@ -124,4 +125,8 @@ button{
 
 .listecommande{
     display: flex;
+}
+
+.listeCommande{
+    border-radius: 10px;
 }

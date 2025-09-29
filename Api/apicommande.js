@@ -1,4 +1,4 @@
-const reponse = await fetch("https://filrouge.uha4point0.fr/V2/shop/commandes");
+const reponse = await fetch("Api/fetch_commande.php");
 const commande = await reponse.json();
 
 let clients;
@@ -25,12 +25,16 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
         listeCommande.classList.add("listeCommande");
         listecommande.appendChild(listeCommande);
 
-        const client = document.createElement("li");
-        client.innerText = com.client;
-        listeCommande.appendChild(client);
+        // const client = document.createElement("li");
+        // client.innerText = com.client;
+        // listeCommande.appendChild(client);
+
+        const enseigne = document.createElement("img");
+        enseigne.src = com.enseigne;
+        listeCommande.appendChild(enseigne);
 
         const datecommande = document.createElement("li");
-        datecommande.innerText = com.date;
+        datecommande.innerText = "Date de commande: " + com.date + " \n Liste commande:";
         listeCommande.appendChild(datecommande);
 
         const productsCommande="";
@@ -41,16 +45,14 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
         }
         
         const dateDeLivraison = document.createElement("li");
-        dateDeLivraison.innerText = com.dateDeLivraison;
+        dateDeLivraison.innerText ="Date de livraison: " + com.dateDeLivraison;
         listeCommande.appendChild(dateDeLivraison);
 
         const payement = document.createElement("li");
-        payement.innerText = com.payement;
+        payement.innerText ="Moyen de paiement: " + com.payement;
         listeCommande.appendChild(payement);
 
-        const enseigne = document.createElement("img");
-        enseigne.src = com.enseigne;
-        listeCommande.appendChild(enseigne);
+
       }
     }
   });
