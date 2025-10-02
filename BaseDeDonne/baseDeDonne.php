@@ -31,12 +31,12 @@ $commandes = json_decode($data, true);
 // echo $commandes[2]['payement'];
 
 try {
-    $mysqlShop = new PDO(
+    $mysqlShop = new PDO(       //permet de se connecter a ka base de donnée sql
         'mysql:host=localhost;dbname=shop;charset=utf8',
         'root',
         'coucou'
     );
-} catch (Exception $e) {
+} catch (Exception $e) {        //permet d'afficher si une erreur se produit
     die('Erreur : ' . $e->getMessage());
 }
 

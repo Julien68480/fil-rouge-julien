@@ -1,7 +1,7 @@
 <?php
 session_start();
 $nomIdentifiant = "Juju68";
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { // permet de vérifier que la donnée a bien était envoyé en POST
     $identifiant = $_POST['identifiant'];
     if ($identifiant === $nomIdentifiant) {
         // Connexion réussie
