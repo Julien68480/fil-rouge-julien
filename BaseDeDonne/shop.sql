@@ -1,3 +1,5 @@
+DROP DATABASE IF EXISTS shop;
+
 CREATE DATABASE shop DEFAULT CHARACTER SET utf8mb4;
 
 USE shop;
@@ -6,7 +8,7 @@ CREATE TABLE clients(
     id_client SMALLINT NOT NULL AUTO_INCREMENT,
     nom VARCHAR(100)  NOT NULL,
     pseudo VARCHAR(100) NOT NULL,
-    mail VARCHAR(100) NOT NULL,
+    mail VARCHAR(100) NOT NULL UNIQUE,
     adresse VARCHAR(255) NOT NULL,
     age INT NOT NULL,
     PRIMARY KEY (id_client)
@@ -27,17 +29,18 @@ CREATE TABLE commandes(
 
 CREATE TABLE produits(
     id_produit SMALLINT NOT NULL AUTO_INCREMENT,
-    PRIMARY KEY (id_produit)
+    PRIMARY KEY (id_produit),
+    produit VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE commande_produit(
     id_commande SMALLINT NOT NULL ,
     id_produit SMALLINT NOT NULL ,
     PRIMARY KEY (id_commande, id_produit),
-         CONSTRAINT fk_produit
-     FOREIGN KEY (id_produit)
-     REFERENCES produits(id_produit),
-         CONSTRAINT fk_commande
-     FOREIGN KEY (id_commande)
-     REFERENCES commandes(id_commande)
+    CONSTRAINT fk_produit
+        FOREIGN KEY (id_produit)
+        REFERENCES produits(id_produit),
+    CONSTRAINT fk_commande
+        FOREIGN KEY (id_commande)
+        REFERENCES commandes(id_commande)
 );
