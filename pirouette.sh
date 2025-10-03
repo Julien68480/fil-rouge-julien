@@ -5,7 +5,12 @@ SSH_KEY_PATH="${HOME}/.ssh/id_rsa.pub"
 TEMP_PATH="/tmp"
 XAMPP_PATH="/opt/lampp"
 
-# Verify if exist SSH Key file
+#supprime le dossier avant de le copier
+
+rm -rf //opt/lampp/htdocs/filRougeJulien
+
+
+# Permet de vérifier la clé ssh
 if [ ! -f $SSH_KEY_PATH ]
     then
         echo "SSH Key not found, please generate one in id_rsa.pub and put in your gitlab profile."
@@ -14,7 +19,7 @@ if [ ! -f $SSH_KEY_PATH ]
         echo "SSH Key found!"
 fi; 
 
-# Verify if exist XAMPP
+# permet de vérifier si XAMPP
 
 if [ ! -d $XAMPP_PATH ]
     then
@@ -31,7 +36,7 @@ if [ ! -d $XAMPP_PATH ]
         echo "XAMPP found!"
 fi;
 
-# Verify if exist Git
+# Permet de vérifier si git est installer  
 
 if ! command -v git >/dev/null
     then
@@ -41,7 +46,7 @@ if ! command -v git >/dev/null
         echo "Git found!"
 fi;
 
-if [ -d $XAMPP_PATH/htdocs/Unixu ]
+if [ -d $XAMPP_PATH/htdocs/filrougeJulien ]
     then
         read -p "Project already found, do you want to reinstall it? (y/n) " reply
         if [ "$reply" == "y" ]

@@ -1,7 +1,8 @@
 const reponse = await fetch("Api/fetch_commande.php");
-const commande = await reponse.json();
+const commande = await reponse.json(); //converti la  'réponse' en JS
 
-let clients;
+// let clients;
+
 document.querySelectorAll(".btn-commande").forEach(function (button) {
   //forEach permet de parcouris toute les classes btn via la class
   button.addEventListener("click", function () {
