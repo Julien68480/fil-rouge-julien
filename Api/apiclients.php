@@ -11,20 +11,20 @@ $data = curl_exec($curl);
 
 curl_close($curl);
 
-$results = json_decode($data, true);
+$infoClients = json_decode($data, true);
 
 
-foreach ($results as $infoClients) {
+foreach ($infoClients as $infoClient) {
     echo "<div class=clientCommande>";
     echo "<ul class='infoClient'>";
-    echo "<li>" . "Nom: " . htmlspecialchars($infoClients['nom']) . "</li>"; 
-    echo "<li>" . "Pseudo: " . htmlspecialchars($infoClients['pseudo']) . "</li>";
-    echo "<li>" . "Mail: " . htmlspecialchars($infoClients['mail']) . "</li>";
-    echo "<li>" . "Adresse: " . htmlspecialchars($infoClients['adresse']) . "</li>";
-    echo "<li>" . "Age: " . htmlspecialchars($infoClients['age']) . "</li>";
-    echo "<input type=button id=" . htmlspecialchars($infoClients['id']) . " value='Commande' class='btn-commande'>";
+    echo "<li>" . "Nom: " . htmlspecialchars($infoClient['nom']) . "</li>"; 
+    echo "<li>" . "Pseudo: " . htmlspecialchars($infoClient['pseudo']) . "</li>";
+    echo "<li>" . "Mail: " . htmlspecialchars($infoClient['mail']) . "</li>";
+    echo "<li>" . "Adresse: " . htmlspecialchars($infoClient['adresse']) . "</li>";
+    echo "<li>" . "Age: " . htmlspecialchars($infoClient['age']) . "</li>";
+    echo "<input type=button id=" . htmlspecialchars($infoClient['id']) . " value='Commande' class='btn-commande'>";
     echo "</ul>";
     echo "<div class=listeCommandeToute>";
-    echo "<div class='listecommande' id='listecommande-" . $infoClients['id'] . "'></div>";
+    echo "<div class='listecommande' id='listecommande-" . $infoClient['id'] . "'></div>";
     echo "</div></div>";
 }

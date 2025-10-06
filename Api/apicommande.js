@@ -12,20 +12,15 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
     const listecommande = document.querySelector(`#listecommande-${id}`);
     listecommande.innerHTML = "";
     // //permet de vidé la balise div listeClient lors du click (évite d'afficher plusieurs fois les commandes)
-
-    //  for (let j = 0; j < id; j++) { reset affichage tout a travailler
-    //    let listeClient = document.querySelector(`#listecommande-${j}`);
-    //    listeClient.innerHTML = "";
-    //  }
-
+    let uneCommande = 0;
     for (let i = 0; i < commande.length; i++) {
-      
       const com = commande[i];
+
       if (com.client == id) {
         const listeCommande = document.createElement("ul");
+
         listeCommande.classList.add("listeCommande");
         listecommande.appendChild(listeCommande);
-
         // const client = document.createElement("li");
         // client.innerText = com.client;
         // listeCommande.appendChild(client);
@@ -35,26 +30,34 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
         listeCommande.appendChild(enseigne);
 
         const datecommande = document.createElement("li");
-        datecommande.innerText = "Date de commande: " + com.date + " \n Liste commande:";
+        datecommande.innerText =
+          "Date de commande: " + com.date + " \n Liste commande:"; //rajoute la date de commande et prèpare la liste de commande
         listeCommande.appendChild(datecommande);
 
-        const productsCommande="";
+        const productsCommande = "";
         for (let j = 0; j < com.products.length; j++) {
-        const products = document.createElement("li");
-        products.innerText = com.products[j];
-        listeCommande.appendChild(products);
+          const products = document.createElement("li");
+          products.innerText = com.products[j];
+          listeCommande.appendChild(products);
         }
-        
+
         const dateDeLivraison = document.createElement("li");
-        dateDeLivraison.innerText ="Date de livraison: " + com.dateDeLivraison;
+        dateDeLivraison.innerText = "Date de livraison: " + com.dateDeLivraison;
         listeCommande.appendChild(dateDeLivraison);
 
         const payement = document.createElement("li");
-        payement.innerText ="Moyen de paiement: " + com.payement;
+        payement.innerText = "Moyen de paiement: " + com.payement;
         listeCommande.appendChild(payement);
-
-
+        return (uneCommande = 1);
       }
+    }
+    if (uneCommande == 0) {
+      const listeCommande = document.createElement("ul");
+      listeCommande.classList.add("listeCommande");
+      listecommande.appendChild(listeCommande);
+      const pasDeCommande = document.createElement("li");
+      pasDeCommande.innerText = "Pas de commande trouvé";
+      listeCommande.appendChild(pasDeCommande);
     }
   });
 });

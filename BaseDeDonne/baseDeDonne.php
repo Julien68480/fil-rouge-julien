@@ -31,7 +31,7 @@ $commandes = json_decode($data, true);
 // echo $commandes[2]['payement'];
 
 try {
-    $mysqlShop = new PDO(       //permet de se connecter a ka base de donnée sql
+    $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
         'mysql:host=localhost;dbname=shop;charset=utf8',
         'root',
         'coucou'
@@ -73,7 +73,7 @@ foreach ($commandes as $commande) {
     ]);
 }
 
-$stmtProduit = $mysqlShop->prepare('INSERT INTO produits(produit) VALUES (:produit)');
+$stmtProduit = $mysqlShop->prepare('INSERT IGNORE INTO produits(produit) VALUES (:produit)');
 foreach ($commandes as $commande) {
     foreach ($commande['products'] as $produit) {
         $stmtProduit->execute([

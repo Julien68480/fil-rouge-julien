@@ -37,7 +37,7 @@ CREATE TABLE commandes(
 CREATE TABLE produits(
     id_produit SMALLINT NOT NULL AUTO_INCREMENT,
     PRIMARY KEY (id_produit),
-    produit VARCHAR(255) NOT NULL
+    produit VARCHAR(255) NOT NULL UNIQUE
 );
 
 CREATE TABLE commande_produit(
@@ -54,6 +54,5 @@ CREATE TABLE commande_produit(
 EOF
 
 
-xdg-open http://localhost/tests/Fil%20rouge/BaseDeDonne/baseDeDonne.php
-
+xdg-open http://localhost/tests/Fil_rouge/BaseDeDonne/baseDeDonne.php
 
