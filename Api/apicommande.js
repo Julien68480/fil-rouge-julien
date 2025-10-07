@@ -11,8 +11,8 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
     // this permet de pointé vers l'objet de l'évenement click donc btn
     const listecommande = document.querySelector(`#listecommande-${id}`);
     listecommande.innerHTML = "";
-    // //permet de vidé la balise div listeClient lors du click (évite d'afficher plusieurs fois les commandes)
-    let uneCommande = 0;
+    //permet de vidé la balise div listeClient lors du click (évite d'afficher plusieurs fois les commandes)
+    let uneCommande = false;
     for (let i = 0; i < commande.length; i++) {
       const com = commande[i];
 
@@ -48,15 +48,15 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
         const payement = document.createElement("li");
         payement.innerText = "Moyen de paiement: " + com.payement;
         listeCommande.appendChild(payement);
-        return (uneCommande = 1);
+        (uneCommande = true);
       }
     }
-    if (uneCommande == 0) {
+    if (uneCommande == false) {
       const listeCommande = document.createElement("ul");
       listeCommande.classList.add("listeCommande");
       listecommande.appendChild(listeCommande);
       const pasDeCommande = document.createElement("li");
-      pasDeCommande.innerText = "Pas de commande trouvé";
+      pasDeCommande.innerText = "Ce client n'a pas de commande";
       listeCommande.appendChild(pasDeCommande);
     }
   });

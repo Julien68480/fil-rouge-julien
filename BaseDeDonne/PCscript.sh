@@ -5,6 +5,7 @@
 /opt/lampp/bin/mysql -u root -p << 'EOF'
 
 
+
 DROP DATABASE IF EXISTS shop;
 
 CREATE DATABASE shop DEFAULT CHARACTER SET utf8mb4;

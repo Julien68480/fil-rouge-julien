@@ -32,7 +32,7 @@ $commandes = json_decode($data, true);
 
 try {
     $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
-        'mysql:host=localhost;dbname=shop;charset=utf8',
+        'mysql:host=localhost;charset=utf8',
         'root',
         'coucou'
     );
@@ -40,9 +40,63 @@ try {
     die('Erreur : ' . $e->getMessage());
 }
 
+
+
+$mysqlShop->exec('DROP DATABASE IF EXISTS shop');
+
+$mysqlShop->exec('CREATE DATABASE shop DEFAULT CHARACTER SET utf8mb4');
+
+try {
+    $mysqlShop = new PDO('mysql:host=localhost;dbname=shop;charset=utf8', 'root', 'coucou');
+    $mysqlShop->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (Exception $e) {
+    die('Erreur connexion base : ' . $e->getMessage());
+}
+
+$mysqlShop->exec("CREATE TABLE clients(
+    id_client SMALLINT NOT NULL AUTO_INCREMENT,
+    nom VARCHAR(100)  NOT NULL,
+    pseudo VARCHAR(100) NOT NULL,
+    mail VARCHAR(100) NOT NULL UNIQUE,
+    adresse VARCHAR(255) NOT NULL,
+    age INT NOT NULL,
+    PRIMARY KEY (id_client)
+)");
+$mysqlShop->exec("CREATE TABLE commandes(
+    id_commande SMALLINT NOT NULL AUTO_INCREMENT,
+    id_client SMALLINT NOT NULL,
+    date_commande DATE NOT NULL,
+    date_livraison DATE NOT NULL,
+    payement VARCHAR(50) NOT NULL,
+    enseigne VARCHAR(255) NOT NULL,
+    PRIMARY KEY (id_commande),
+    CONSTRAINT fk_commande_client_id
+        FOREIGN KEY (id_client)
+        REFERENCES clients(id_client)
+)");
+
+$mysqlShop->exec("CREATE TABLE produits(
+    id_produit SMALLINT NOT NULL AUTO_INCREMENT,
+    PRIMARY KEY (id_produit),
+    produit VARCHAR(255) NOT NULL UNIQUE
+)");
+
+$mysqlShop->exec("CREATE TABLE commande_produit(
+    id_commande SMALLINT NOT NULL ,
+    id_produit SMALLINT NOT NULL ,
+    PRIMARY KEY (id_commande, id_produit),
+    CONSTRAINT fk_produit
+        FOREIGN KEY (id_produit)
+        REFERENCES produits(id_produit),
+    CONSTRAINT fk_commande
+        FOREIGN KEY (id_commande)
+        REFERENCES commandes(id_commande)
+)");
+
 $mysqlShop->exec('DELETE FROM commandes');
 $mysqlShop->exec('DELETE FROM clients');
 $mysqlShop->exec('DELETE FROM produits');
+
 
 
 $stmtClient = $mysqlShop->prepare('INSERT INTO clients(id_client, nom, pseudo, mail, adresse, age) VALUES (:id_client, :nom, :pseudo, :mail, :adresse, :age)');
