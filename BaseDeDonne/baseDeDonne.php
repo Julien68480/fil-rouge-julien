@@ -31,7 +31,7 @@ try {
     $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
         'mysql:host=localhost;charset=utf8',
         'root',
-        'coucou'
+        'coucou'            //retiré le mdp sur les autres machine
     );
 } catch (Exception $e) {        //permet d'afficher si une erreur se produit
     die('Erreur : ' . $e->getMessage());

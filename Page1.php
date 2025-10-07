@@ -15,13 +15,16 @@ if (!isset($_SESSION['nomIdentifiant'])) {
     <link href="CSS/index.css" rel="stylesheet">
     <link href="CSS/style.css" rel="stylesheet">
     <script type="module" src="Api/apicommande.js" defer></script>
+    <script type="module" src="BaseDeDonne/ActuBaseDeDonne.js" defer></script>
+
 </head>
 
 <body class="body">
     <?php require_once(__DIR__ . '/footerHeader/header.php'); ?>
-    <main class="main">
+    <main class="main"> 
+        <button class="boutonBDD" id="mon-bouton">Actualisation base de données</button>
         <h1 class="donneeClient">
-            Base de donnée client et commande:
+            Base de donnée client et commande:                      
         </h1>
         <div class="client">
             <?php require_once(__DIR__ . '/Api/apiclients.php'); ?>

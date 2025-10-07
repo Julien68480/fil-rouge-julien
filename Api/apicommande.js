@@ -22,7 +22,7 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
         listeCommande.classList.add("listeCommande");
         listecommande.appendChild(listeCommande);
         // const client = document.createElement("li");
-        // client.innerText = com.client;
+        // client.innerText = com.client;0
         // listeCommande.appendChild(client);
 
         const enseigne = document.createElement("img");
@@ -61,3 +61,8 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
     }
   });
 });
+
+
+
+
+
