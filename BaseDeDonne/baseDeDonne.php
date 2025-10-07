@@ -40,14 +40,15 @@ try {
     die('Erreur : ' . $e->getMessage());
 }
 
-
+$mysqlShop->exec('CREATE USER "Julien"@"localhost" IDENTIFIED BY"Raisnoco68"');
+$mysqlShop->exec('GRANT ALL PRIVILEGES ON *.* TO "superadmin"@"localhost"');
 
 $mysqlShop->exec('DROP DATABASE IF EXISTS shop');
 
 $mysqlShop->exec('CREATE DATABASE shop DEFAULT CHARACTER SET utf8mb4');
 
 try {
-    $mysqlShop = new PDO('mysql:host=localhost;dbname=shop;charset=utf8', 'root', 'coucou');
+    $mysqlShop = new PDO('mysql:host=localhost;dbname=shop;charset=utf8', 'Julien', 'Raisnoco68');
     $mysqlShop->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (Exception $e) {
     die('Erreur connexion base : ' . $e->getMessage());
