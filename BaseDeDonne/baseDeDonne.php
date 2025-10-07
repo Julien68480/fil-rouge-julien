@@ -41,7 +41,7 @@ try {
 }
 
 $mysqlShop->exec('CREATE USER "Julien"@"localhost" IDENTIFIED BY"Raisnoco68"');
-$mysqlShop->exec('GRANT ALL PRIVILEGES ON *.* TO "superadmin"@"localhost"');
+$mysqlShop->exec('GRANT ALL PRIVILEGES ON *.* TO "Julien"@"localhost"');
 
 $mysqlShop->exec('DROP DATABASE IF EXISTS shop');
 
