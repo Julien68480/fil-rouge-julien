@@ -27,9 +27,6 @@ curl_close($curl);
 $commandes = json_decode($data, true);
 
 
-// echo "<h1>Coucou</h1>";
-// echo $commandes[2]['payement'];
-
 try {
     $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
         'mysql:host=localhost;charset=utf8',
