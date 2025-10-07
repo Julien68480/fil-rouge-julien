@@ -10,7 +10,7 @@ document.getElementById('mon-bouton').addEventListener('click', function() {
     })
     .then(data => {
         console.log('Succès :', data);
-        alert('base de données actualiser !');
+        alert('base de données actualisée !');
         location.reload() //permet de recharger la page
     })
     .catch(error => {
