@@ -36,7 +36,7 @@ try {
 } catch (Exception $e) {        //permet d'afficher si une erreur se produit
     die('Erreur : ' . $e->getMessage());
 }
-
+$mysqlShop->exec("DROP USER IF EXISTS 'Julien'@'localhost'");
 $mysqlShop->exec('CREATE USER "Julien"@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
 $mysqlShop->exec('GRANT ALL PRIVILEGES ON *.* TO "Julien"@"localhost"');
 
