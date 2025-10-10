@@ -20,17 +20,20 @@ if (!isset($_SESSION['nomIdentifiant'])) {
 </head>
 
 <body class="body">
-    <?php require_once(__DIR__ . '/footerHeader/header.php'); ?>
-    <main class="main"> 
-        <button class="boutonBDD" id="mon-bouton">Actualisation base de données</button>
-        <h1 class="donneeClient">
-            Base de donnée client et commande:                      
-        </h1>
-        <div class="client">
-            <?php require_once(__DIR__ . '/Api/apiclients.php'); ?>
-        </div>
-    </main>
-    <?php require_once(__DIR__ . '/footerHeader/footer.php'); ?>
+
+    
+        <?php require_once(__DIR__ . '/footerHeader/header.php'); ?>
+        <main class="main">
+            <button class="boutonBDD" id="mon-bouton">Actualisation base de données</button>
+            <h1 class="donneeClient">
+                Base de donnée client et commande:
+            </h1>
+            <div class="client">
+                <?php require_once(__DIR__ . '/Api/apiclients.php'); ?>
+            </div>
+        </main>
+        <?php require_once(__DIR__ . '/footerHeader/footer.php'); ?>
+    
 </body>
 
 </html>

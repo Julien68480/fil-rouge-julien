@@ -1,15 +1,16 @@
-const reponse = await fetch("Api/fetch_commande.php");
-const commande = await reponse.json(); //converti la  'réponse' en JS
 
-// let clients;
+const reponse = await fetch("Api/fetch_commande.php");
+const commande = await reponse.json(); 
+
 
 document.querySelectorAll(".btn-commande").forEach(function (button) {
   //forEach permet de parcouris toute les classes btn via la class
   button.addEventListener("click", function () {
     // éxécution au click
+
     let id = this.id;
     // this permet de pointé vers l'objet de l'évenement click donc btn
-    const listecommande = document.querySelector(`#listecommande-${id}`);
+    const listecommande = document.querySelector(`#listecommande`);
     listecommande.innerHTML = "";
     //permet de vidé la balise div listeClient lors du click (évite d'afficher plusieurs fois les commandes)
     let uneCommande = false;
@@ -58,6 +59,8 @@ document.querySelectorAll(".btn-commande").forEach(function (button) {
       const pasDeCommande = document.createElement("li");
       pasDeCommande.innerText = "Ce client n'a pas de commande";
       listeCommande.appendChild(pasDeCommande);
+
+      
     }
   });
 });
