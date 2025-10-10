@@ -15,4 +15,4 @@ header('Content-Type: application/json');
 echo $reponse;
 exit;
 ?>
-<!-- permet de sécurisé la connexion a l'API côté serveur  -->
+<!-- permet de sécurisé la connexion a l'API côté serveur (presque)  -->

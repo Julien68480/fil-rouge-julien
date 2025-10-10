@@ -36,13 +36,11 @@ try {
 } catch (Exception $e) {        //permet d'afficher si une erreur se produit
     die('Erreur : ' . $e->getMessage());
 }
-$mysqlShop->exec("DROP USER IF EXISTS 'Julien'@'localhost'");
-$mysqlShop->exec('CREATE USER "Julien"@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
+$mysqlShop->exec('CREATE IF NOT EXISTS USER "Julien"@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
 $mysqlShop->exec('GRANT ALL PRIVILEGES ON *.* TO "Julien"@"localhost"');
 
-$mysqlShop->exec('DROP DATABASE IF EXISTS shop');
 
-$mysqlShop->exec('CREATE DATABASE shop DEFAULT CHARACTER SET utf8mb4');
+$mysqlShop->exec('CREATE DATABASE IF NOT EXISTS shop DEFAULT CHARACTER SET utf8mb4');
 
 try {
     $mysqlShop = new PDO('mysql:host=localhost;dbname=shop;charset=utf8', 'Julien', 'Raisnoco68');
@@ -51,7 +49,7 @@ try {
     die('Erreur connexion base : ' . $e->getMessage());
 }
 
-$mysqlShop->exec("CREATE TABLE clients(
+$mysqlShop->exec("CREATE TABLE IF NOT EXISTS clients(
     id_client SMALLINT NOT NULL AUTO_INCREMENT,
     nom VARCHAR(100)  NOT NULL,
     pseudo VARCHAR(100) NOT NULL,
@@ -60,7 +58,7 @@ $mysqlShop->exec("CREATE TABLE clients(
     age INT NOT NULL,
     PRIMARY KEY (id_client)
 )");
-$mysqlShop->exec("CREATE TABLE commandes(
+$mysqlShop->exec("CREATE TABLE IF NOT EXISTS commandes(
     id_commande SMALLINT NOT NULL AUTO_INCREMENT,
     id_client SMALLINT NOT NULL,
     date_commande DATE NOT NULL,
@@ -73,13 +71,13 @@ $mysqlShop->exec("CREATE TABLE commandes(
         REFERENCES clients(id_client)
 )");
 
-$mysqlShop->exec("CREATE TABLE produits(
+$mysqlShop->exec("CREATE TABLE IF NOT EXISTS produits(
     id_produit SMALLINT NOT NULL AUTO_INCREMENT,
     PRIMARY KEY (id_produit),
     produit VARCHAR(255) NOT NULL UNIQUE
 )");
 
-$mysqlShop->exec("CREATE TABLE commande_produit(
+$mysqlShop->exec("CREATE TABLE IF NOT EXISTS commande_produit(
     id_commande SMALLINT NOT NULL ,
     id_produit SMALLINT NOT NULL ,
     PRIMARY KEY (id_commande, id_produit),
