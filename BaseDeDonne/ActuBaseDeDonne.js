@@ -1,4 +1,4 @@
-document.getElementById('mon-bouton').addEventListener('click', function() {
+document.getElementById('mon-boutonActua').addEventListener('click', function() {
     fetch('BaseDeDonne/baseDeDonne.php', { //fetch permet d'exectuer la page sans l'affiché 
         method: 'POST'
     })

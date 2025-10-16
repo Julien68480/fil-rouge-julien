@@ -1,189 +1,195 @@
-.copyright{
-    margin-right: 1%;
-    color: beige;
-    padding: 0.5%;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.listeCommande{
-    background-color:rgb(208, 219, 57);
-    padding: 5px;
-    margin: 7px;
-    border: solid  #232323;
-    list-style-type:none;
-    font-size: 1.2em;
-    color:  #000000;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-    width: 300px;
+body {
+    height: 100%;
+    font-size: 16px;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #E9F1FA, #FCE54D 33%, #008FD3 100%);
     text-align: center;
 }
 
-.logo{
-    width: 150px;
-}
 
-.infoClient{
-    background-color: rgb(231, 220, 63);
-    padding: 5px;
-    margin: 7px;
-    width: 13%;
-    border: solid  #232323;
-    list-style-type:none;
-    font-size: 1.2em;
-    color:  #232323;
-    text-align: center;
-    padding: 10px;
-    align-content: center;
-    line-height: 1.3;
-    border-radius: 10px;
-    align-self: flex-start /* ! block de s'étiré par rapport aux autres block (ici les commandes)*/
-}
-
-.client{
-    align-items: stretch;
-}
-
-.listeCommandeToute{
-    display: flex;   /*permet de mettre les commandes l'une à côté de l'autre */
-}
-
-.listeClient{
-    text-decoration: none;
-    color: #232323;
+.wrapper {
+    min-height: 100vh;
     display: flex;
-    width: 100%;
+    flex-direction: column;
+    gap: 0;
 }
 
-.btn{
-    background-color:aquamarine;
-    margin-left: 5%;
-    text-decoration: none;
-    border: solid rgb(100, 99, 99);
-    border-radius: 10px;
-    padding: 0.6%;
-    color: #232323;
+
+.header {
+    background: linear-gradient(90deg, #008FD3 70%, #4F9DDE 100%);
+    color: white;
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 16px rgba(0,143,211,0.16);
+    padding: 0 32px;
 }
+
+.logo {
+    width: 120px;
+    margin-right: 16px;
+    transition: transform 0.2s;
+}
+.logo:hover {
+    transform: scale(1.07);
+}
+
+.titre {
+    font-size: 2.5em;
+    font-weight: 700;
+    flex: 1;
+    margin: 0 24px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,143,211,0.18);
+}
+
+
+main {
+    flex: 1;
+    margin: 40px auto 0 auto;
+    padding: 24px 0;
+    width: 90%;
+    min-height: 60vh;
+    box-shadow: 0 2px 16px rgba(50,50,50,0.05);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.92);
+}
+
+
+.footer {
+    background: #232323;
+    color: #ECAAFB;
+    width: 100%;
+    padding: 18px 0 10px 0;
+    text-align: center;
+    font-size: 1.1em;
+    box-shadow: 0 -2px 8px rgba(50,50,50,0.12);
+}
+
+.copyright {
+    color: #FCE54D;
+    margin-right: 2%;
+    opacity: 0.9;
+    font-size: 0.99em;
+}
+
 
 .btn:hover {
-    background-color: #0056b3;
+    background: linear-gradient(90deg, #0CC3DF 60%, #FFE484 100%);
+    color: #fff;
+    transform: scale(1.07);
 }
 
-.titre{
-    color: white;
-    font-size: 2.5em;
+.listeCommande, .infoClient {
+    background: #E9F1FA;
+    border: solid #008FD3 1px;
+    box-shadow: 0 1px 4px rgba(50,50,50,0.08);
+    border-radius: 12px;
+    padding: 13px 22px;
+    margin: 14px 10px;
+    font-size: 1.21em;
+    text-align: center;
+    list-style-type: none;
+}
+
+.listeCommandeToute, .clientCommande {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    justify-content: center;
     margin: 0;
-    margin-top: 1%;
+    padding: 0;
+}
+
+.donneeClient {
+    color: #232323;
+    font-weight: 500;
+}
+
+.erreurCo {
+    color: #ff1d58;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.fondPopUp {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+.active-popup.fondPopUp { display: flex; }
+
+.contentPopUp {
+    background: rgba(252,229,77,0.97);
+    border-radius: 25px;
+    box-shadow: 0 2px 12px rgba(0,143,211,0.10);
+    padding: 25px 42px;
+    margin: 6px;
+    font-size: 1.21em;
+    color: #232323;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .connexion{
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 40px; 
+    width: 100%;
+    max-width: 430px;  
     text-align: center;
-    margin: 1%;
 }
 
-.connexionh1{
+.boutonConnexion, .boutonBDD, .creationUser {
+    border-radius: 10px;
+    padding: 5px;
     text-align: center;
-    margin-top: 10%;
-    font-size: 4em;
+    background-color: #0CC3DF;
 }
-
-.connexionsubmit{
-    text-align: center;
-}boutonBDD
 
 .identifiant{
-    padding-top: 0.3%;
-    padding-bottom: 0.3%;
-    text-align: center;
-    font-size: 1.2em;
     border-radius: 10px;
-}
-
-.boutonConnexion{
-    background-color: #868686;
-    padding: 0.4%;
-    border-radius: 15px;
-    color: aliceblue;
-}
-
-.infoSite{
+    padding: 5px;
     text-align: center;
-    margin-top: 5%;
 }
 
-.clientCommande{
-    display: flex;
-    width: 100%;
-}
 
-.erreurCo{
-    color: red;
-    font-size: 1.3em;
-}
-
-button{
-    padding: 3%;
-}
 
 .listecommande{
     display: flex;
 }
 
-.listeCommande{
-    border-radius: 10px;
-    align-self: flex-start
+.creationUser{
+    justify-content: flex-end;
 }
 
-.boutonBDD{
-    padding: 20px;
-    background-color: rgb(238, 255, 4);
-    border-radius: 15px;
-    float: right;
+.formNewUser{
+    margin-top: 50px;
 }
 
-.fondPopUp{
-    position:fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    display: none;
-    align-items: center;
-    justify-content: center;
-}
-.active-popup.fondPopUp{
-    display: flex !important;
-}
-
-.contentPopUp{
-    background-color:rgba(208, 219, 57, 0);
-    padding: 5px;
-    margin: 7px;
-    list-style-type:none;
+.creationUtilisateur{
     font-size: 1.2em;
-    color:  #000000;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-    text-align: center;
-    border-radius: 20px;
-    position: relative;
-    display: flex;
+    padding: 8px;
+    border-radius: 5px;
+    background-color: #0CC3DF;
 }
 
-
-.button button{
-    border: 0px;
-    margin: 0;
-    padding: 10px;
-    background-color:rgb(208, 219, 57);
-    color: black;
-    font-size: 1.5rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    line-height: 1;
-    cursor: pointer;
-    top: 260px;
+.nouvelleUtilisateur, .MDPUtilisateur{
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 5px;
 }

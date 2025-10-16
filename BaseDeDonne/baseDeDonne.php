@@ -26,24 +26,27 @@ $data = curl_exec($curl);
 curl_close($curl);
 $commandes = json_decode($data, true);
 
+require_once(__DIR__ . '/../identifiant.php');
+
 
 try {
     $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
         'mysql:host=localhost;charset=utf8',
         'root',
-        ''            
+        ''
     );
 } catch (Exception $e) {        //permet d'afficher si une erreur se produit
     die('Erreur : ' . $e->getMessage());
 }
-$mysqlShop->exec('CREATE IF NOT EXISTS USER "Julien"@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
+$mysqlShop->exec("DROP USER IF EXISTS 'Julien'@'localhost'");
+$mysqlShop->exec('CREATE USER "Julien"@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
 $mysqlShop->exec('GRANT ALL PRIVILEGES ON *.* TO "Julien"@"localhost"');
 
 
 $mysqlShop->exec('CREATE DATABASE IF NOT EXISTS shop DEFAULT CHARACTER SET utf8mb4');
 
 try {
-    $mysqlShop = new PDO('mysql:host=localhost;dbname=shop;charset=utf8', 'Julien', 'Raisnoco68');
+    $mysqlShop = new PDO('mysql:host=localhost;dbname=shop;charset=utf8', $Pseudo, $MDP);
     $mysqlShop->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (Exception $e) {
     die('Erreur connexion base : ' . $e->getMessage());
@@ -58,44 +61,49 @@ $mysqlShop->exec("CREATE TABLE IF NOT EXISTS clients(
     age INT NOT NULL,
     PRIMARY KEY (id_client)
 )");
+
 $mysqlShop->exec("CREATE TABLE IF NOT EXISTS commandes(
     id_commande SMALLINT NOT NULL AUTO_INCREMENT,
-    id_client SMALLINT NOT NULL,
+    idClient SMALLINT NOT NULL,
     date_commande DATE NOT NULL,
     date_livraison DATE NOT NULL,
     payement VARCHAR(50) NOT NULL,
     enseigne VARCHAR(255) NOT NULL,
     PRIMARY KEY (id_commande),
     CONSTRAINT fk_commande_client_id
-        FOREIGN KEY (id_client)
+        FOREIGN KEY (idClient)
         REFERENCES clients(id_client)
 )");
 
 $mysqlShop->exec("CREATE TABLE IF NOT EXISTS produits(
-    id_produit SMALLINT NOT NULL AUTO_INCREMENT,
-    PRIMARY KEY (id_produit),
+    id_produits SMALLINT NOT NULL AUTO_INCREMENT,
+    PRIMARY KEY (id_produits),
     produit VARCHAR(255) NOT NULL UNIQUE
 )");
 
+
 $mysqlShop->exec("CREATE TABLE IF NOT EXISTS commande_produit(
-    id_commande SMALLINT NOT NULL ,
-    id_produit SMALLINT NOT NULL ,
-    PRIMARY KEY (id_commande, id_produit),
+    idCommande SMALLINT NOT NULL ,
+    idProduit SMALLINT NOT NULL ,
+    PRIMARY KEY (idCommande, idProduit),
     CONSTRAINT fk_produit
-        FOREIGN KEY (id_produit)
-        REFERENCES produits(id_produit),
+        FOREIGN KEY (idProduit)
+        REFERENCES produits(id_produits),
     CONSTRAINT fk_commande
-        FOREIGN KEY (id_commande)
+        FOREIGN KEY (idCommande)
         REFERENCES commandes(id_commande)
 )");
+$mysqlShop->exec("SET FOREIGN_KEY_CHECKS = 0");
 
-$mysqlShop->exec('DELETE FROM commandes');
-$mysqlShop->exec('DELETE FROM clients');
-$mysqlShop->exec('DELETE FROM produits');
+$mysqlShop->exec("TRUNCATE TABLE clients");
+$mysqlShop->exec("TRUNCATE TABLE commandes");
+$mysqlShop->exec("TRUNCATE TABLE produits");
+$mysqlShop->exec("TRUNCATE TABLE commande_produit");
+
+$mysqlShop->exec("SET FOREIGN_KEY_CHECKS = 1");
 
 
-
-$stmtClient = $mysqlShop->prepare('INSERT INTO clients(id_client, nom, pseudo, mail, adresse, age) VALUES (:id_client, :nom, :pseudo, :mail, :adresse, :age)');
+$stmtClient = $mysqlShop->prepare('INSERT INTO  clients(id_client, nom, pseudo, mail, adresse, age) VALUES (:id_client, :nom, :pseudo, :mail, :adresse, :age)');
 
 foreach ($clients as $client) {
     $stmtClient->execute([
@@ -108,18 +116,18 @@ foreach ($clients as $client) {
     ]);
 }
 
-$stmtCommande = $mysqlShop->prepare('INSERT INTO commandes(id_commande, id_client, date_commande, date_livraison, payement, enseigne) VALUES (:id_commande, :id_client, :date_commande, :date_livraison, :payement, :enseigne)');
+$stmtCommande = $mysqlShop->prepare('INSERT INTO  commandes(id_commande, idClient, date_commande, date_livraison, payement, enseigne) VALUES (:id_commande, :idClient, :date_commande, :date_livraison, :payement, :enseigne)');
 
 foreach ($commandes as $commande) {
     $datecommande = DateTime::createFromFormat('d/m/Y', $commande['date']);
     $datelivraison = DateTime::createFromFormat('d/m/Y', $commande['dateDeLivraison']);
     $stmtCommande->execute([
         ':id_commande' => $commande['id'],
-        ':id_client' => $commande['client'],
+        ':idClient' => $commande['client'],
         ':date_commande' => $datecommande->format('Y-m-d'),
         ':date_livraison' => $datelivraison->format('Y-m-d'),
         ':payement' => $commande['payement'],
-        'enseigne' => $commande['enseigne'],
+        ':enseigne' => $commande['enseigne'],
     ]);
 }
 
@@ -129,5 +137,23 @@ foreach ($commandes as $commande) {
         $stmtProduit->execute([
             ':produit' => $produit,
         ]);
+    }
+}
+
+$stmtProduitCommande = $mysqlShop->prepare('INSERT IGNORE INTO commande_produit(idCommande, idProduit) VALUES (:id_commande, :id_produits)');
+
+foreach ($commandes as $commande) {
+    $id_commande = $commande['id'];
+    foreach ($commande['products'] as $nom_produit) {
+        // Récupérer le nom du produit
+        $stmt = $mysqlShop->prepare('SELECT id_produits FROM produits WHERE produit = :produit');
+        $stmt->execute([':produit' => $nom_produit]);
+        $produit = $stmt->fetch();
+        if ($produit) {
+            $stmtProduitCommande->execute([
+                ':id_commande' => $id_commande,
+                ':id_produits' => $produit['id_produits']
+            ]);
+        }
     }
 }

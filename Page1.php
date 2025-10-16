@@ -1,9 +1,9 @@
 <?php
-session_start();
-if (!isset($_SESSION['nomIdentifiant'])) {
-    header("Location: identification.php");
-    exit;
-}
+// session_start();
+// if (!isset($_SESSION['nomIdentifiant'])) {
+//     header("Location: identification.php");
+//     exit;
+// }
 ?>
 
 <!DOCTYPE html>
@@ -21,10 +21,10 @@ if (!isset($_SESSION['nomIdentifiant'])) {
 
 <body class="body">
 
-    
+    <div class="wrapper">
         <?php require_once(__DIR__ . '/footerHeader/header.php'); ?>
         <main class="main">
-            <button class="boutonBDD" id="mon-bouton">Actualisation base de données</button>
+            <button class="boutonBDD" id="mon-boutonActua">Actualisation base de données</button>
             <h1 class="donneeClient">
                 Base de donnée client et commande:
             </h1>
@@ -33,7 +33,7 @@ if (!isset($_SESSION['nomIdentifiant'])) {
             </div>
         </main>
         <?php require_once(__DIR__ . '/footerHeader/footer.php'); ?>
-    
+    </div>
 </body>
 
 </html>
