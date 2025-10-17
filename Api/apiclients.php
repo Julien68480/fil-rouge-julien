@@ -11,8 +11,25 @@ try {
     die('Erreur : ' . $e->getMessage());
 }
 
+if(isset($_GET['page']) && !empty($_GET['page'])){
+    $currentPage = (int) strip_tags($_GET['page']);
+}else{
+    $currentPage = 1;
+}
 
-foreach ($mysqlShop->query('SELECT * FROM clients') as $infoClient) {
+$sql = 'SELECT COUNT(*) AS nbClients FROM clients';
+
+$query = $mysqlShop->prepare($sql);
+$query->execute();
+$result = $query->fetch();
+$nbClients = (int) $result['nbClients'];
+$parPage = 4;
+$pages = ceil($nbClients / $parPage);
+$offset = $parPage*($currentPage-1);
+
+
+
+foreach ($mysqlShop->query('SELECT * FROM clients ORDER BY id_client LIMIT '. $parPage . ' OFFSET ' .$offset) as $infoClient) {
     echo "<div class=clientCommande>";
     echo "<ul class='infoClient'>";
     echo "<li>" . "Nom: " . htmlspecialchars($infoClient['nom']) . "</li>";
@@ -20,9 +37,12 @@ foreach ($mysqlShop->query('SELECT * FROM clients') as $infoClient) {
     echo "<li>" . "Mail: " . htmlspecialchars($infoClient['mail']) . "</li>";
     echo "<li>" . "Adresse: " . htmlspecialchars($infoClient['adresse']) . "</li>";
     echo "<li>" . "Age: " . htmlspecialchars($infoClient['age']) . "</li>";
-    echo "<input type=button id='" . htmlspecialchars($infoClient['id_client']) . "' value='Commande' class='btn-commande pop'>";
+    echo "<input type=button id='" . htmlspecialchars($infoClient['id_client']) . "' value='Commande' class='btn-commande popcommande'>";
     echo "</ul>
     </div>";
+}
+for ($i=1; $i<=$pages;$i++){
+    echo "<a href=\"Page1.php?page=$i\"> $i/ </a>";
 }
 echo "<section>
         <div class='fondPopUp'>
@@ -36,28 +56,3 @@ echo "<section>
 ?>
 
 
-<script>
-    const openPopup = () => {
-        const popup = document.querySelector(".fondPopUp");
-        popup.classList.add("active-popup");
-    };
-
-    const closePopup = () => {
-        const popup = document.querySelector(".fondPopUp");
-        popup.classList.remove("active-popup");
-    };
-
-    document.addEventListener('DOMContentLoaded', () => {
-        // Boutons d'ouverture (classe .pop)
-        const openButtons = document.querySelectorAll(".pop");
-        openButtons.forEach(btn => {
-            btn.addEventListener('click', openPopup);
-        });
-
-        // Bouton de fermeture (id="fermeture")
-        const closeButton = document.getElementById("fermeture");
-        if (closeButton) {
-            closeButton.addEventListener('click', closePopup);
-        }
-    });
-</script>

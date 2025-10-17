@@ -26,7 +26,7 @@ $data = curl_exec($curl);
 curl_close($curl);
 $commandes = json_decode($data, true);
 
-require_once(__DIR__ . '/../identifiant.php');
+require_once(__DIR__ . '/../Utilisateur/identifiant.php');
 
 
 try {
@@ -39,7 +39,7 @@ try {
     die('Erreur : ' . $e->getMessage());
 }
 $mysqlShop->exec("DROP USER IF EXISTS 'Julien'@'localhost'");
-$mysqlShop->exec('CREATE USER "Julien"@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
+$mysqlShop->exec('CREATE USER '.$Pseudo.'@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
 $mysqlShop->exec('GRANT ALL PRIVILEGES ON *.* TO "Julien"@"localhost"');
 
 
@@ -51,6 +51,16 @@ try {
 } catch (Exception $e) {
     die('Erreur connexion base : ' . $e->getMessage());
 }
+$mysqlShop->exec("CREATE TABLE IF NOT EXISTS administrateur(
+    id_administrateur SMALLINT NOT NULL AUTO_INCREMENT,
+    utilisateur VARCHAR(100)  NOT NULL,
+    mdp VARCHAR(100) NOT NULL,
+    superAdministrateur BOOLEAN NOT NULL,
+    PRIMARY KEY (id_administrateur)
+)");
+
+$mysqlShop->exec('INSERT INTO  administrateur(utilisateur, mdp, superAdministrateur) VALUES ("Juju68", "Raisnoco68", 1)');
+
 
 $mysqlShop->exec("CREATE TABLE IF NOT EXISTS clients(
     id_client SMALLINT NOT NULL AUTO_INCREMENT,
@@ -93,6 +103,7 @@ $mysqlShop->exec("CREATE TABLE IF NOT EXISTS commande_produit(
         FOREIGN KEY (idCommande)
         REFERENCES commandes(id_commande)
 )");
+
 $mysqlShop->exec("SET FOREIGN_KEY_CHECKS = 0");
 
 $mysqlShop->exec("TRUNCATE TABLE clients");
@@ -102,9 +113,7 @@ $mysqlShop->exec("TRUNCATE TABLE commande_produit");
 
 $mysqlShop->exec("SET FOREIGN_KEY_CHECKS = 1");
 
-
 $stmtClient = $mysqlShop->prepare('INSERT INTO  clients(id_client, nom, pseudo, mail, adresse, age) VALUES (:id_client, :nom, :pseudo, :mail, :adresse, :age)');
-
 foreach ($clients as $client) {
     $stmtClient->execute([
         ':id_client' => $client['id'],
