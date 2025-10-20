@@ -1,7 +1,7 @@
 <?php
 
-$Pseudo = 'Julien';
-$MDP = 'Raisnoco68';
+require_once(__DIR__ . '/../Utilisateur/identifiant.php');
+
 try {
     $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
         'mysql:host=localhost;dbname=shop;charset=utf8',
@@ -11,8 +11,9 @@ try {
 } catch (Exception $e) {        //permet d'afficher si une erreur se produit
     die('Erreur : ' . $e->getMessage());
 }
+$idCommande=$_GET['id'];
 
-$sqlcommande = 'SELECT * FROM commandes c JOIN commande_produit cp ON c.id_commande = cp.idCommande JOIN produits p ON cp.idProduit = p.id_produits';
+$sqlcommande = 'SELECT *  FROM commandes c JOIN commande_produit cp ON c.id_commande = cp.idCommande JOIN produits p ON cp.idProduit = p.id_produits WHERE idClient=' .$idCommande ;
 
 try {
     $resultats = $mysqlShop->query($sqlcommande)->fetchAll(PDO::FETCH_ASSOC);

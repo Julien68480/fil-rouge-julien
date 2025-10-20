@@ -154,7 +154,7 @@ main {
     text-align: center;
 }
 
-.boutonConnexion, .boutonBDD, .creationUser, .suprimeUser, .modifUser {
+.boutonConnexion, .boutonBDD, .creationUser, .suprimeUser, .modifUser, .creaUser {
     border-radius: 10px;
     padding: 5px;
     text-align: center;

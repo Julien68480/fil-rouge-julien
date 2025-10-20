@@ -39,7 +39,7 @@ try {
     die('Erreur : ' . $e->getMessage());
 }
 $mysqlShop->exec("DROP USER IF EXISTS 'Julien'@'localhost'");
-$mysqlShop->exec('CREATE USER '.$Pseudo.'@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
+$mysqlShop->exec('CREATE USER Julien@"localhost" IDENTIFIED BY"Raisnoco68"'); //création d'un utilisateur
 $mysqlShop->exec('GRANT ALL PRIVILEGES ON *.* TO "Julien"@"localhost"');
 
 
@@ -51,6 +51,9 @@ try {
 } catch (Exception $e) {
     die('Erreur connexion base : ' . $e->getMessage());
 }
+
+$mysqlShop->exec("DROP TABLE administrateur");
+
 $mysqlShop->exec("CREATE TABLE IF NOT EXISTS administrateur(
     id_administrateur SMALLINT NOT NULL AUTO_INCREMENT,
     utilisateur VARCHAR(100)  NOT NULL,

@@ -1,6 +1,7 @@
 <?php
-$Pseudo = 'Julien';
-$MDP = 'Raisnoco68';
+
+require_once(__DIR__ . '/../Utilisateur/identifiant.php');
+
 try {
     $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
         'mysql:host=localhost;dbname=shop;charset=utf8',
