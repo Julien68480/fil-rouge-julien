@@ -31,11 +31,10 @@ if (isset($_SESSION['nomIdentifiant'])) {
             <div class="formulaireNouvelleUtilisateur">
                 <button class="creaUser btn-formulaire" id="creaUser">Créer utilisateur</button>
                 </br></br>
-                <button class="modifUser btn-formulaire" id="modifUser">Modifier Utilisateur</button></br></br>
+                <a href="Administrateur.php"><button class="modifUser btn-formulaire" id="modifUser">Supprimer Utilisateur</button></a></br></br>
                 <div class="formulaire"></div></br>
                 <a href="Page1.php"><button class="creationUser btn-formulaire" id="boutoncreationuser">Retour</button></a>
             </div>
-
         </main>
         <?php require_once(__DIR__ . '/footerHeader/footer.php'); ?>
     </div>

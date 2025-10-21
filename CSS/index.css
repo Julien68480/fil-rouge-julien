@@ -1,43 +1,104 @@
-/* html, body {
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
     height: 100%;
-    margin: 0;
-    padding: 0;
-    font-size: 15px;
 }
 
-.body{
-    background-color: beige;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-}
-
-main{
-    flex: 1;
-    margin: 0%;
-    padding: 0%;
-    width: 100%;
-    margin-top: 50px;
-    min-height: 100vh;
-}
-
-.header{
-    background-color: #008FD3;
-    margin: 0;
-    padding: 0%;
-    width: 100%;
-    display: flex;
-}
-
-.footer{
-    background-color:  #3f3e3e;
-    width: 100%;
-    margin: 0;
+body {
+    background: #2254c9;
+    background: radial-gradient(circle, rgba(34, 84, 201, 1) 0%, rgba(211, 235, 54, 1) 100%);
+    /* On initialise flexbox */
+    justify-content: center;
+    /* Centre horizontalement */
+    align-items: center;
+    /* Centre verticalement */
+    height: 100%;
+    /* Hauteur du conteneur */
     text-align: center;
-    padding: 0;
-    bottom: 0%;
+    /*on alligne la partie texte*/
+    font-family: 'Roboto', Arial, sans-serif;
+    /*police d'écriture*/
+    flex-direction: column;
+    /*permet de mettre les block dans le conteneur un desssus de l'autre*/
 }
 
-.donneeClient{
-    color: #3f3e3e;
-} */
+main {
+    flex: 1;
+    height: 2000px;
+}
+
+.champFormulaire {
+    -webkit-box-shadow: 10px 10px 10px 1px #545454;
+    box-shadow: 10px 10px 10px 1px #545454;
+    padding: 5px;
+    -webkit-border-radius: 20px 10px 20px 10px;
+    border-radius: 20px 10px 20px 10px;
+    text-align: center;
+}
+
+.btnIdentification {
+    -webkit-box-shadow: 10px 10px 10px 1px #545454;
+    box-shadow: 10px 10px 10px 1px #545454;
+    padding: 7px;
+    -webkit-border-radius: 20px 10px 20px 10px;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.titreIdentification {
+    font-size: xx-large;
+    margin-top: 100px;
+}
+
+.infoIndex {
+    margin-top: 30px;
+    font-size: larger;
+}
+
+.footer {
+    background: #232323;
+    color: #ECAAFB;
+    width: 100%;
+    padding: 18px 0 10px 0;
+    text-align: center;
+    font-size: 1.1em;
+    box-shadow: 0 -2px 8px rgba(50, 50, 50, 0.12);
+}
+
+.header {
+    color: white;
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2254c9;
+}
+
+.logo {
+    width: 200px;
+    /* largeur souhaitée */
+    height: auto;
+    /* garde la proportion */
+}
+
+.newsClients {
+    display: flex;
+    /* active le mode flex horizontal */
+    gap: 20px;
+    /* espace entre les deux blocs */
+}
+
+.client {
+    padding-left: 300px;
+}
+
+.bourseBouton {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}

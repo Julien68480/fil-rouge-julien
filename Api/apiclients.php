@@ -1,3 +1,4 @@
+
 <?php
 
 require_once(__DIR__ . '/../Utilisateur/identifiant.php');
@@ -12,9 +13,9 @@ try {
     die('Erreur : ' . $e->getMessage());
 }
 
-if(isset($_GET['page']) && !empty($_GET['page'])){
+if (isset($_GET['page']) && !empty($_GET['page'])) {
     $currentPage = (int) strip_tags($_GET['page']);
-}else{
+} else {
     $currentPage = 1;
 }
 
@@ -26,11 +27,11 @@ $result = $query->fetch();
 $nbClients = (int) $result['nbClients'];
 $parPage = 4;
 $pages = ceil($nbClients / $parPage);
-$offset = $parPage*($currentPage-1);
+$offset = $parPage * ($currentPage - 1);
 
 
 
-foreach ($mysqlShop->query('SELECT * FROM clients ORDER BY id_client LIMIT '. $parPage . ' OFFSET ' .$offset) as $infoClient) {
+foreach ($mysqlShop->query('SELECT * FROM clients ORDER BY id_client LIMIT ' . $parPage . ' OFFSET ' . $offset) as $infoClient) {
     echo "<div class=clientCommande>";
     echo "<ul class='infoClient'>";
     echo "<li>" . "Nom: " . htmlspecialchars($infoClient['nom']) . "</li>";
@@ -42,7 +43,7 @@ foreach ($mysqlShop->query('SELECT * FROM clients ORDER BY id_client LIMIT '. $p
     echo "</ul>
     </div>";
 }
-for ($i=1; $i<=$pages;$i++){
+for ($i = 1; $i <= $pages; $i++) {
     echo "<a href=\"Page1.php?page=$i\"> $i/ </a>";
 }
 echo "<section>
@@ -55,5 +56,3 @@ echo "<section>
         </div>
     </section>";
 ?>
-
-

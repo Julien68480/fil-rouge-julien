@@ -1,11 +1,3 @@
-<?php
-// session_start();
-// if (!isset($_SESSION['nomIdentifiant'])) {
-//     header("Location: identification.php");
-//     exit;
-// }
-?>
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -23,21 +15,34 @@
 
 <body class="body">
 
-    <div class="wrapper">
-        <?php
-        session_start();
-        require_once(__DIR__ . '/footerHeader/header.php'); ?>
-        <main class="main">
+    <?php
+    session_start();
+    require_once(__DIR__ . '/footerHeader/header.php'); ?>
+    <main class="main">
+        <div class="bourseBouton">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <div class="tradingview-widget-copyright"><a href="https://fr.tradingview.com/symbols/IG-CAC/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+                </script>
+            </div>
             <button class="boutonBDD" id="mon-boutonActua">Actualisation base de données</button>
-            <h1 class="donneeClient">
-                Base de donnée client et commande:
-            </h1>
+        </div>
+        <h1 class="donneeClient">
+            Base de donnée client et commande:
+        </h1>
+        <div class="newsClients">
+            <div class="news"><rssapp-wall id="txmOeBttVdvJq5Lm"></rssapp-wall>
+                <script src="https://widget.rss.app/v1/wall.js" type="text/javascript" async></script>
+            </div>
             <div class="client">
                 <?php require_once(__DIR__ . '/Api/apiclients.php'); ?>
             </div>
-        </main>
-        <?php require_once(__DIR__ . '/footerHeader/footer.php'); ?>
-    </div>
+        </div>
+
+    </main>
+
 </body>
+<?php require_once(__DIR__ . '/footerHeader/footer.php'); ?>
 
 </html>

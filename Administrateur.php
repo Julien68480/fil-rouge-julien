@@ -7,51 +7,40 @@
     <link href="CSS/index.css" rel="stylesheet">
     <link href="CSS/style.css" rel="stylesheet">
     <script type="module" src="Api/apicommande.js" defer></script>
-    <script type="module" src="BaseDeDonne/ActuBaseDeDonne.js" defer></script>
-    <script type="module" src="javascript/popupadmin.js" defer></script>
+    <script type="module" src="Utilisateur/suppressionUser.js" defer></script>
 
 </head>
 
-<?php 
-    require_once(__DIR__ . '/Utilisateur/identifiant.php'); 
-
-try {
-    $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
-        'mysql:host=localhost;dbname=shop;charset=utf8',
-        $Pseudo,
-        $MDP
-    );
-} catch (Exception $e) {        //permet d'afficher si une erreur se produit
-    die('Erreur : ' . $e->getMessage());
-}
-foreach ($mysqlShop->query('SELECT * FROM administrateur') as $Administrateur) {
-    echo "<div class=clientCommande>";
-    echo "<ul class='infoClient'>";
-    echo "<li>" . "Utilisateur: " . htmlspecialchars($Administrateur['utilisateur']) . "</li></br>";
-    echo "<li>" . "Super Admin: " . htmlspecialchars($Administrateur['superAdministrateur']) . "</li></br>
-    <input type=button id=" . htmlspecialchars($Administrateur['id_administrateur'])." value='modifier' class='modUser'></br></br>
-    <input type=button id=supUser value='supprimer' class='supUser '>
-    </div>";
-    $id_admin = $Administrateur['id_administrateur'];
-}
-echo "<section>
-    <div class='fondPopUp'>
-            <div class='listecommande' id='listecommande'>";
-                foreach ($mysqlShop->query('SELECT * FROM administrateur') as $Administrateur) {
-                    if ($Administrateur['id_administrateur']== $id_admin)
-                    echo '<div class=clientCommande>
-                <form action="Utilisateur/ajoutUtilisateur.php" class="formNewUser" method="POST">
-                    <input type="text" class="nouvelleUtilisateur" name="nouvelleUtilisateur" placeholder="Utilisateur"></br></br>
-                    <input type="password" class="MDPUtilisateur" name="MDPUtilisateur" placeholder="Mot de passe"></br></br>
-                    <input type="submit" value="Modification Utilisateur" class="creationUtilisateur">
-                </form>
-                    </div>';
+<body class="body">
+    <div class="wrapper">
+        <?php require_once(__DIR__ . '/footerHeader/header.php') ?>;
+        <main class="main">
+            <?php
+            require_once(__DIR__ . '/Utilisateur/identifiant.php');
+            try {
+                $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
+                    'mysql:host=localhost;dbname=shop;charset=utf8',
+                    $Pseudo,
+                    $MDP
+                );
+            } catch (Exception $e) {        //permet d'afficher si une erreur se produit
+                die('Erreur : ' . $e->getMessage());
+            }
+            foreach ($mysqlShop->query('SELECT * FROM administrateur') as $Administrateur) {
+                if (($Administrateur['superAdministrateur']== 0)) {
+                    echo "<div class=listeAdmin>";
+                    echo "<ul class='ulAdmin'>";
+                    echo "<li>" . "Utilisateur: " . htmlspecialchars($Administrateur['utilisateur']) . "</li></br>";
+                    echo "<input type=button id=" . htmlspecialchars($Administrateur['id_administrateur']) . " value='supprimer' class='supUser '>
+                </div>";
+                    $id_admin = $Administrateur['id_administrateur'];
                 }
-            echo "</div> 
-            <div class='button'>
-            <button id='fermeture'>X</button>
-        </div>
+            }
+            echo '<a href="creationUtilisateur.php"><button class="creationUser btn-formulaire" id="boutoncreationuser">Retour</button></a>';
+            ?>
+        </main>
+        <?php require_once(__DIR__ . '/footerHeader/footer.php') ?>;
     </div>
-</section>";
-?>
+</body>
+
 </html>
