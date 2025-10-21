@@ -52,7 +52,7 @@ try {
     die('Erreur connexion base : ' . $e->getMessage());
 }
 
-$mysqlShop->exec("DROP TABLE administrateur");
+$mysqlShop->exec("DROP TABLE IF EXISTS administrateur");
 
 $mysqlShop->exec("CREATE TABLE IF NOT EXISTS administrateur(
     id_administrateur SMALLINT NOT NULL AUTO_INCREMENT,
