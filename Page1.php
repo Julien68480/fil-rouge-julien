@@ -32,7 +32,8 @@
             Base de donnée client et commande:
         </h1>
         <div class="newsClients">
-            <div class="news"><rssapp-wall id="txmOeBttVdvJq5Lm"></rssapp-wall>
+            <div class="news">
+                <rssapp-wall id="txmOeBttVdvJq5Lm"></rssapp-wall>
                 <script src="https://widget.rss.app/v1/wall.js" type="text/javascript" async></script>
             </div>
             <div class="client">
