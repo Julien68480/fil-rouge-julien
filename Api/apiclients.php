@@ -39,7 +39,8 @@ foreach ($mysqlShop->query('SELECT * FROM clients ORDER BY id_client LIMIT ' . $
     echo "<li>" . "Mail: " . htmlspecialchars($infoClient['mail']) . "</li>";
     echo "<li>" . "Adresse: " . htmlspecialchars($infoClient['adresse']) . "</li>";
     echo "<li>" . "Age: " . htmlspecialchars($infoClient['age']) . "</li>";
-    echo "<input type=button id='" . htmlspecialchars($infoClient['id_client']) . "' value='Commande' class='btn-commande popcommande'>";
+    echo "<input type=button id='" . htmlspecialchars($infoClient['id_client']) . "' value='Voir commande' class='btn-commande popcommande'>";
+    echo "<a href='ajoutCommande.php?id_client=" . htmlspecialchars($infoClient['id_client']) . "' target='_blank'><input type=button id='" . htmlspecialchars($infoClient['id_client']) . "' value='Rajout commande' class='btn-rajoutCommande'></a>";
     echo "</ul>
     </div>";
 }
@@ -51,8 +52,9 @@ echo "<section>
                 <div class='listecommande' id='listecommande'>
                 </div> 
                 <div class='button'>
-                <button id='fermeture'>X</button>
+                <button class ='fermeture' id='fermeture'>Retour</button>
                 </div>
         </div>
+        
     </section>";
 ?>
