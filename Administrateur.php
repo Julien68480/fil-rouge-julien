@@ -13,7 +13,7 @@
 
 <body class="body">
     <div class="wrapper">
-        <?php require_once(__DIR__ . '/footerHeader/header.php') ?>;
+        <?php require_once(__DIR__ . '/footerHeader/header.php') ?>
         <main class="main">
             <?php
             require_once(__DIR__ . '/Utilisateur/identifiant.php');

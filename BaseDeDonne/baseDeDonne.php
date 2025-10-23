@@ -91,7 +91,8 @@ $mysqlShop->exec("CREATE TABLE IF NOT EXISTS commandes(
 $mysqlShop->exec("CREATE TABLE IF NOT EXISTS produits(
     id_produits SMALLINT NOT NULL AUTO_INCREMENT,
     PRIMARY KEY (id_produits),
-    produit VARCHAR(255) NOT NULL UNIQUE
+    produit VARCHAR(255) NOT NULL UNIQUE,
+    color  VARCHAR(15)
 )");
 
 
@@ -143,11 +144,14 @@ foreach ($commandes as $commande) {
     ]);
 }
 
-$stmtProduit = $mysqlShop->prepare('INSERT IGNORE INTO produits(produit) VALUES (:produit)');
+
+$stmtProduit = $mysqlShop->prepare('INSERT IGNORE INTO produits(produit, color) VALUES (:produit, :color)');
 foreach ($commandes as $commande) {
+    $colorCode = sprintf('#%06X', mt_rand(0, 0xFFFFFF));
     foreach ($commande['products'] as $produit) {
         $stmtProduit->execute([
             ':produit' => $produit,
+            ':color' => $colorCode
         ]);
     }
 }

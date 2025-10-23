@@ -26,7 +26,8 @@
                 <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
                 </script>
             </div>
-            <button class="boutonBDD" id="mon-boutonActua">Actualisation base de données</button>
+            <a href="statistique.php" target="_blank"><button class="boutonStat" >Statistique</button></a>
+            <button class="boutonBDD" id="mon-boutonActua">Actualisation </br>base de données</button>
         </div>
         <h1 class="donneeClient">
             Base de donnée client et commande:

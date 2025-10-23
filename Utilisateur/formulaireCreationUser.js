@@ -27,9 +27,5 @@ document.querySelectorAll(".btn-formulaire").forEach(function (button) {
       });
     }
 
-    if (id == "modifUser") {
-      const affichageUser = document.querySelector(".formulaire");
-      affichageUser.innerHTML = `En développement `;
-    }
   });
 });

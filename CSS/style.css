@@ -1,4 +1,3 @@
-
 .titre {
     font-size: 2.5em;
     font-weight: 700;
@@ -100,7 +99,7 @@
     text-align: center;
 }
 
-.boutonConnexion, .boutonBDD, .creationUser, .suprimeUser, .modifUser, .creaUser {
+.boutonConnexion, .boutonBDD, .creationUser, .suprimeUser, .modifUser, .creaUser, .boutonStat {
     border-radius: 10px;
     padding: 5px;
     text-align: center;
@@ -146,9 +145,23 @@
     margin-top: 50px;
     margin-bottom: 50px;
     margin-right: 100px;
-    padding: 8px;
+    padding: 10px;
 }
 
 .heure{
     margin-right: 10px;
+}
+
+.boutonStat{
+    margin-top: 50px;
+    margin-bottom: 50px;
+    text-align: center;
+    margin-right: 100px;
+    padding: 10px;
+}
+
+.graph{
+    width: 40%;
+    margin-left: 650px;
+    padding-top: 10px;
 }
