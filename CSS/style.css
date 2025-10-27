@@ -44,8 +44,16 @@
     list-style-type: none;
 }
 
-.listeCommandeToute, .clientCommande, .listeAdmin {
+.listeCommandeToute, .listeAdmin {
     display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.clientCommande{
     flex-wrap: wrap;
     gap: 22px;
     justify-content: center;

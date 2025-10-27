@@ -147,8 +147,8 @@ foreach ($commandes as $commande) {
 
 $stmtProduit = $mysqlShop->prepare('INSERT IGNORE INTO produits(produit, color) VALUES (:produit, :color)');
 foreach ($commandes as $commande) {
-    $colorCode = sprintf('#%06X', mt_rand(0, 0xFFFFFF));
     foreach ($commande['products'] as $produit) {
+        $colorCode = sprintf('#%06X', mt_rand(0, 0xFFFFFF));
         $stmtProduit->execute([
             ':produit' => $produit,
             ':color' => $colorCode

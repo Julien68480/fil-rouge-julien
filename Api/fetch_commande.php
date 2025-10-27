@@ -3,20 +3,36 @@
 require_once(__DIR__ . '/../Utilisateur/identifiant.php');
 
 try {
-    $mysqlShop = new PDO(       //permet de se connecter a la base de donnée sql
+    $mysqlShop = new PDO(
         'mysql:host=localhost;dbname=shop;charset=utf8',
         $Pseudo,
         $MDP
     );
-} catch (Exception $e) {        //permet d'afficher si une erreur se produit
+    // Activer les exceptions d'erreur PDO
+    $mysqlShop->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (Exception $e) {
     die('Erreur : ' . $e->getMessage());
 }
-$idCommande=$_GET['id'];
 
-$sqlcommande = 'SELECT *  FROM commandes c JOIN commande_produit cp ON c.id_commande = cp.idCommande JOIN produits p ON cp.idProduit = p.id_produits WHERE idClient=' .$idCommande ;
+// Validation et sécurisation de l'ID client
+if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
+    die('ID client invalide');
+}
+
+$idCommande = (int) $_GET['id']; // forcer en entier
+
+// Utilisation d'une requête préparée pour éviter injections SQL
+$sqlcommande = $mysqlShop->prepare('
+    SELECT * 
+    FROM commandes c 
+    JOIN commande_produit cp ON c.id_commande = cp.idCommande 
+    JOIN produits p ON cp.idProduit = p.id_produits 
+    WHERE idClient = :idClient
+');
 
 try {
-    $resultats = $mysqlShop->query($sqlcommande)->fetchAll(PDO::FETCH_ASSOC);
+    $sqlcommande->execute([':idClient' => $idCommande]);
+    $resultats = $sqlcommande->fetchAll(PDO::FETCH_ASSOC);
 
     // Regrouper les produits par commande
     $commandes = [];
@@ -36,10 +52,8 @@ try {
         $commandes[$id]['products'][] = $resultat['produit'];
     }
 
-    // Convertir en tableau indexé
     $commandes = array_values($commandes);
 
-    // Retourner en JSON
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($commandes, JSON_PRETTY_PRINT);
 
