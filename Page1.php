@@ -30,7 +30,7 @@
             <button class="boutonBDD" id="mon-boutonActua">Actualisation </br>base de données</button>
         </div>
         <h1 class="donneeClient">
-            Base de donnée client et commande:
+            Base de donnée client et commande test:
         </h1>
         <div class="newsClients">
             <div class="news">
