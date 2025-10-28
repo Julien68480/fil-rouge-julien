@@ -37,7 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode([
             'success' => true,
             'message' => 'Commande créée avec succès',
-            'id_commande' => $id_commande
         ]);
     } catch (PDOException $e) {
         http_response_code(500);

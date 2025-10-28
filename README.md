@@ -1,36 +1,34 @@
-Ce site permet la gestion de client et de leur commande
+# Documentation du projet Fil Rouge
 
-Prérequis
-Exécution du Script
-Utilisation
+## Présentation
+Ce site web permet de gérer des clients ainsi que leurs commandes.  
+Il comprend un espace d’administration où il est possible d’ajouter des commandes, ainsi que de les consulter.
+Possible aussi de rajouté d'autre utilisateur du site via l'administrateur principale (voir identifiants plus bas).
 
+## Prérequis
+Assurez-vous d’avoir installé :
+- XAMPP (Apache, PHP, MySQL)
+- Git (pour cloner ou mettre à jour le projet)
+- Un système d’exploitation Linux
 
-Prérequis
-Sur votre machine, il faut :
+## Installation
+1. Téléchargez le fichier `Julienfilrouge.sh`
+2. Ouvrez un terminal et positionnez-vous dans le dossier du fichier.
+3. Rendez le script exécutable :
+   sudo chmod +x ./Julienfilrouge.sh
+4. Exécutez le script :
+   ./Julienfilrouge.sh
 
-XAMPP : Le serveur
-Git : Pour le bon fonctionnement du script
-sytème d'exploitation INUX pour utiliser le script
+## Accès au site
+Une fois l’installation terminée, ouvrez votre navigateur à l’adresse :
+http://localhost/tests/Fil_rouge/
 
+### Identifiants de connexion
+- Utilisateur : Juju68  
+- Mot de passe : Raisnoco68
 
-Script
-
-Téléchargez le fichier Julienfilrouge.sh
-Ouvrez un terminal et rendez-vous dans le dossier contenant le fichier.
-Utilisez la commande
-
-
-sudo chmod +x ./Julienfilrouge.sh
-
-Enfin, exécutez le script :
-
-
-./Julienfilrouge.sh
-
-Vous pouvez accéder au site avec le lien suivant : http://localhost/tests/Fil_rouge/
-
-Connectez-vous avec le compte ci-dessous.
-
-Utilisateur : Juju68
-
-Mot de passe : Raisnoco68
+## Utilisation
+Une fois connecté :
+- Accédez à la liste des clients.
+- Ajoutez de nouveaux clients ou passez de nouvelles commandes.
+- Consultez ou modifiez les commandes existantes.
