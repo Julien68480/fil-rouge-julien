@@ -3,7 +3,7 @@
 ## Présentation
 Ce site web permet de gérer des clients ainsi que leurs commandes.  
 Il comprend un espace d’administration où il est possible d’ajouter des commandes, ainsi que de les consulter.
-Possible aussi de rajouté d'autre utilisateur du site via l'administrateur principale (voir identifiants plus bas).
+Possible aussi de rajouter d'autre utilisateur du site via l'administrateur principal (voir identifiants plus bas).
 
 ## Prérequis
 Assurez-vous d’avoir installé :
@@ -26,9 +26,12 @@ http://localhost/tests/Fil_rouge/
 ### Identifiants de connexion
 - Utilisateur : Juju68  
 - Mot de passe : Raisnoco68
+- Avec cette utilisateur vous pourrez créer d'autre utilisateur.
+
+
 
 ## Utilisation
 Une fois connecté :
-- Accédez à la liste des clients.
-- Ajoutez de nouveaux clients ou passez de nouvelles commandes.
-- Consultez ou modifiez les commandes existantes.
+- Accéder à la liste des clients.
+- Ajouter de nouvelles commandes.
+- Consulter les commandes existantes.
