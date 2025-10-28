@@ -79,7 +79,7 @@ $mysqlShop->exec("CREATE TABLE IF NOT EXISTS commandes(
     id_commande SMALLINT NOT NULL AUTO_INCREMENT,
     idClient SMALLINT NOT NULL,
     date_commande DATE NOT NULL,
-    date_livraison DATE NOT NULL,
+    date_livraison DATE NULL DEFAULT NULL,
     payement VARCHAR(50) NOT NULL,
     enseigne VARCHAR(255) NOT NULL,
     PRIMARY KEY (id_commande),
@@ -156,7 +156,8 @@ foreach ($commandes as $commande) {
     }
 }
 
-$stmtProduitCommande = $mysqlShop->prepare('INSERT IGNORE INTO commande_produit(idCommande, idProduit) VALUES (:id_commande, :id_produits)');
+$stmtProduitCommande = $mysqlShop->prepare('INSERT IGNORE INTO commande_produit(idCommande, idProduit) 
+VALUES (:id_commande, :id_produits)');
 
 foreach ($commandes as $commande) {
     $id_commande = $commande['id'];

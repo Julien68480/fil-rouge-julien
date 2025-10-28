@@ -8,20 +8,17 @@ try {
         $Pseudo,
         $MDP
     );
-    // Activer les exceptions d'erreur PDO
     $mysqlShop->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (Exception $e) {
     die('Erreur : ' . $e->getMessage());
 }
 
-// Validation et sécurisation de l'ID client
 if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
     die('ID client invalide');
 }
 
 $idCommande = (int) $_GET['id']; // forcer en entier
 
-// Utilisation d'une requête préparée pour éviter injections SQL
 $sqlcommande = $mysqlShop->prepare('
     SELECT * 
     FROM commandes c 

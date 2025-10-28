@@ -41,9 +41,8 @@ echo '<h2> Rajout commande</h2></br></br>
 <form id="commande" class="commande" method="POST"> 
   <table>';
     foreach ($mysqlShop->query("SELECT produit, id_produits FROM produits") as $produit) {
-    echo '<tr><td>'. htmlspecialchars($produit["produit"]) .'</td>
-    <td><input type="text" class='. htmlspecialchars($produit['id_produits']) .'  name="produit" placeholder="Quantité"></td></tr>
-  ';
+    echo '<tr><td><label for='. htmlspecialchars($produit['id_produits']) .'> '. htmlspecialchars($produit["produit"]) .'<label></td>
+    <td><input id='. htmlspecialchars($produit['id_produits']) .' type="checkbox" value='. htmlspecialchars($produit['id_produits']) .'  name="produit"></td></tr>';
     };
 echo '</table></br>';
 
@@ -58,15 +57,15 @@ echo '<select name="payement" id="payement">
 
 echo '<select name="enseigne" id="enseigne">
   <option value="">--Enseigne--</option>
-  <option value="carrefour">Carrefour</option>
-<option value="pizzaHut">Pizza Hut</option>
-<option value="ikea">Ikea</option>
-<option value="systemeU">Système U</option>
+  <option value="https://upload.wikimedia.org/wikipedia/en/thumb/1/12/Carrefour_logo_no_tag.svg/97px-Carrefour_logo_no_tag.svg.png">Carrefour</option>
+<option value="https://upload.wikimedia.org/wikipedia/en/thumb/d/d2/Pizza_Hut_logo.svg/254px-Pizza_Hut_logo.svg.png">Pizza Hut</option>
+<option value="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ikea_logo.svg/249px-Ikea_logo.svg.png">Ikea</option>
+<option value="https://upload.wikimedia.org/wikipedia/en/7/78/Système_U_2009.jpg">Système U</option>
 </select></br></br>';
 
-echo '' . $today = date('j/n/Y');
 
-echo '</br></br><input type="submit" class="btnCommande" id="btnCommande" value="Commande"></br></br>
+
+echo '</br></br><input action="Api/APIajoutcommande.php" type="submit" class="btnCommande" id="btnCommande" value="Commande"></br></br>
 </form>';
 
 
