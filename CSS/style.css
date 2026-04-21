@@ -27,7 +27,7 @@
 
 
 .btn:hover {
-    background: linear-gradient(90deg, #0CC3DF 60%, #FFE484 100%);
+    background: white;
     color: #fff;
     transform: scale(1.07);
 }

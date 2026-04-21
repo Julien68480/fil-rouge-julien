@@ -9,7 +9,7 @@ html {
 
 body {
     background: #2254c9;
-    background: radial-gradient(circle, rgba(34, 84, 201, 1) 0%, rgba(211, 235, 54, 1) 100%);
+    background: white;
     /* On initialise flexbox */
     justify-content: center;
     /* Centre horizontalement */
